@@ -1,0 +1,41 @@
+[2026-03-31T05:00:41.560Z] [INFO] Starting OpenCode Bot v0.14.0 (Telegram + Max)...
+[2026-03-31T05:00:41.564Z] [INFO] Config loaded from /storage/emulated/0/Project/opencode_max/.env
+[2026-03-31T05:00:41.564Z] [INFO] Telegram User ID: 69103538
+[2026-03-31T05:00:41.564Z] [INFO] Max User ID: 15879209
+[2026-03-31T05:00:41.710Z] [INFO] [App] Starting Telegram bot...
+[2026-03-31T05:00:41.711Z] [INFO] [App] Starting Telegram bot...
+[2026-03-31T05:00:41.713Z] [INFO] [Bot] Using SOCKS proxy: socks5://***@134.195.154.165:9805
+[2026-03-31T05:00:41.732Z] [INFO] [App] Starting Max messenger bot...
+[2026-03-31T05:00:41.733Z] [INFO] [App] Starting Max messenger bot...
+[2026-03-31T05:00:41.733Z] [INFO] [MaxApp] Before initializeMaxCommands
+[2026-03-31T05:00:42.208Z] [INFO] [MaxBot] Commands initialized
+[2026-03-31T05:00:42.208Z] [INFO] [MaxApp] After initializeMaxCommands, before startMaxBot
+[2026-03-31T05:00:42.209Z] [INFO] [MaxBot] Calling bot.start()...
+[2026-03-31T05:00:45.055Z] [INFO] Telegram Bot @hellow_world123_bot started!
+[2026-03-31T05:02:19.746Z] [INFO] [MaxBot] chat=247257684 user=15879209 text="/model"
+[2026-03-31T05:02:19.758Z] [INFO] [ModelManager] No favorites in /data/data/com.termux/files/home/.local/state/opencode/model.json, using config model as favorite
+[2026-03-31T05:02:21.711Z] [INFO] [MaxBot] Handling callback: model:zhipuai-coding-plan:glm-5.1
+[2026-03-31T05:02:21.712Z] [INFO] [ModelManager] Selected model: zhipuai-coding-plan/glm-5.1
+[2026-03-31T05:02:31.147Z] [INFO] [MaxBot] chat=247257684 user=15879209 text="Привет"
+[2026-03-31T05:02:48.050Z] [INFO] [MaxBot] chat=247257684 user=15879209 text="/new"
+[2026-03-31T05:02:48.106Z] [INFO] [PinnedManager] Session changed: ses_2bdba22eeffeKCOq2os5b3H5hD, title: Untitled
+[2026-03-31T05:02:48.328Z] [INFO] [PinnedManager] Created and pinned message: mid.000000000ebcda54019d4245e1f1355a
+[2026-03-31T05:02:58.062Z] [INFO] [MaxBot] chat=247257684 user=15879209 text="Ну что расскажешь?"
+[2026-03-31T05:03:05.841Z] [INFO] [Aggregator] Session became idle: ses_2bdba22eeffeKCOq2os5b3H5hD
+[2026-03-31T05:44:28.291Z] [ERROR] [MaxBot] Failed to start bot: fetch failed
+[2026-03-31T05:44:28.291Z] [INFO] [MaxApp] After startMaxBot
+[2026-03-31T06:07:56.170Z] [INFO] Event listener stopped
+[2026-03-31T06:08:11.350Z] [INFO] Event listener stopped
+[2026-03-31T06:08:17.517Z] [INFO] Event listener stopped
+[2026-03-31T08:15:44.503Z] [ERROR] [App] Failed to start bot: GrammyError: Call to 'getUpdates' failed! (409: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running)
+    at toGrammyError (/storage/emulated/0/Project/opencode_max/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/storage/emulated/0/Project/opencode_max/node_modules/grammy/out/core/client.js:100:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Bot.fetchUpdates (/storage/emulated/0/Project/opencode_max/node_modules/grammy/out/bot.js:423:27)
+    at async Bot.loop (/storage/emulated/0/Project/opencode_max/node_modules/grammy/out/bot.js:394:33)
+    at async Bot.start (/storage/emulated/0/Project/opencode_max/node_modules/grammy/out/bot.js:315:9)
+    at async startTelegramBot (file:///storage/emulated/0/Project/opencode_max/dist/app/start-bot-app.js:35:5)
+    at async file:///storage/emulated/0/Project/opencode_max/dist/app/start-bot-app.js:77:17
+    at async Promise.all (index 0)
+    at async startBotApp (file:///storage/emulated/0/Project/opencode_max/dist/app/start-bot-app.js:86:9)
+Failed to start bot: Call to 'getUpdates' failed! (409: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running)

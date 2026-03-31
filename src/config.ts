@@ -1,9 +1,10 @@
 import dotenv from "dotenv";
 import { getRuntimePaths } from "./runtime/paths.js";
 import { normalizeLocale, type Locale } from "./i18n/index.js";
+import type { MessengerType } from "./messenger/adapter.js";
 
 const runtimePaths = getRuntimePaths();
-dotenv.config({ path: runtimePaths.envFilePath, quiet: true });
+dotenv.config({ path: runtimePaths.envFilePath, quiet: true, override: true });
 
 export type MessageFormatMode = "raw" | "markdown";
 
@@ -75,11 +76,59 @@ function getOptionalMessageFormatModeEnvVar(
   return defaultValue;
 }
 
+function getMessengerTypeEnvVar(key: string, defaultValue: MessengerType): MessengerType {
+  const value = getEnvVar(key, false);
+
+  if (!value) {
+    return defaultValue;
+  }
+
+  const normalized = value.trim().toLowerCase();
+  if (normalized === "telegram" || normalized === "max") {
+    return normalized;
+  }
+
+  return defaultValue;
+}
+
+const messengerType = getMessengerTypeEnvVar("MESSENGER_TYPE", "telegram");
+
+const enableTelegram = getOptionalBooleanEnvVar("ENABLE_TELEGRAM", messengerType === "telegram");
+const enableMax = getOptionalBooleanEnvVar("ENABLE_MAX", messengerType === "max");
+
+function validateMessengerConfig(): void {
+  const hasTelegramToken = Boolean(getEnvVar("TELEGRAM_BOT_TOKEN", false));
+  const hasMaxToken = Boolean(getEnvVar("MAX_BOT_TOKEN", false));
+
+  if (enableTelegram && !hasTelegramToken) {
+    throw new Error("TELEGRAM_BOT_TOKEN is required when ENABLE_TELEGRAM=true");
+  }
+
+  if (enableMax && !hasMaxToken) {
+    throw new Error("MAX_BOT_TOKEN is required when ENABLE_MAX=true");
+  }
+
+  if (!enableTelegram && !enableMax) {
+    throw new Error("At least one messenger must be enabled. Set ENABLE_TELEGRAM=true and/or ENABLE_MAX=true");
+  }
+}
+
+validateMessengerConfig();
+
 export const config = {
+  messenger: {
+    type: messengerType,
+    enableTelegram,
+    enableMax,
+  },
   telegram: {
     token: getEnvVar("TELEGRAM_BOT_TOKEN"),
     allowedUserId: parseInt(getEnvVar("TELEGRAM_ALLOWED_USER_ID"), 10),
     proxyUrl: getEnvVar("TELEGRAM_PROXY_URL", false),
+  },
+  max: {
+    token: getEnvVar("MAX_BOT_TOKEN", false),
+    allowedUserId: parseInt(getEnvVar("MAX_ALLOWED_USER_ID", false) || "0", 10) || undefined,
   },
   opencode: {
     apiUrl: getEnvVar("OPENCODE_API_URL", false) || "http://localhost:4096",

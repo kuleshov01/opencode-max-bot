@@ -793,8 +793,12 @@ export function createBot(): Bot<Context> {
     let agent;
 
     if (proxyUrl.startsWith("socks")) {
-      agent = new SocksProxyAgent(proxyUrl);
-      logger.info(`[Bot] Using SOCKS proxy: ${proxyUrl.replace(/\/\/.*@/, "//***@")}`);
+      // Use HttpsProxyAgent for SOCKS proxies - it handles authentication correctly
+      // Format: socks5://user:pass@host:port or socks5://host:port
+      agent = new HttpsProxyAgent(proxyUrl);
+      logger.info(
+        `[Bot] Using SOCKS proxy: ${proxyUrl.replace(/\/\/([^@]+)@/, "//$1@").replace(/\/\/.*@/, "//***@")}`,
+      );
     } else {
       agent = new HttpsProxyAgent(proxyUrl);
       logger.info(`[Bot] Using HTTP/HTTPS proxy: ${proxyUrl.replace(/\/\/.*@/, "//***@")}`);
