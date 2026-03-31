@@ -92,17 +92,18 @@ function buildStatusPanel(): { text: string; keyboard: ReturnType<typeof buildIn
 }
 
 async function sendStatusPanel(): Promise<void> {
-  const { text, keyboard } = buildStatusPanel();
-  if (statusPanelMessageId) {
-    try {
-      await editText(statusPanelMessageId, text, keyboard);
-      return;
-    } catch {
+  try {
+    const { text, keyboard } = buildStatusPanel();
+    if (statusPanelMessageId) {
+      await deleteMessage(statusPanelMessageId).catch(() => {});
       statusPanelMessageId = null;
     }
+    const mid = await sendText(text, keyboard);
+    if (mid) statusPanelMessageId = mid;
+  } catch (err) {
+    logger.error("[MaxBot] Failed to send status panel:", err);
+    await sendText("❌ Failed to show panel.").catch(() => {});
   }
-  const mid = await sendText(text, keyboard);
-  if (mid) statusPanelMessageId = mid;
 }
 
 
