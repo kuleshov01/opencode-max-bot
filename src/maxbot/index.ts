@@ -93,12 +93,16 @@ function buildStatusPanel(): { text: string; keyboard: ReturnType<typeof buildIn
 
 async function sendStatusPanel(): Promise<void> {
   try {
+    logger.debug("[MaxBot] sendStatusPanel: building panel");
     const { text, keyboard } = buildStatusPanel();
+    logger.debug(`[MaxBot] sendStatusPanel: text="${text}"`);
     if (statusPanelMessageId) {
+      logger.debug(`[MaxBot] sendStatusPanel: deleting old panel ${statusPanelMessageId}`);
       await deleteMessage(statusPanelMessageId).catch(() => {});
       statusPanelMessageId = null;
     }
     const mid = await sendText(text, keyboard);
+    logger.info(`[MaxBot] sendStatusPanel: sent, mid=${mid}`);
     if (mid) statusPanelMessageId = mid;
   } catch (err) {
     logger.error("[MaxBot] Failed to send status panel:", err);
@@ -1188,14 +1192,20 @@ export function createMaxBotInstance(): Bot {
     try {
       const update = ctx.update;
       const msg = update?.message || ctx.message;
-      if (!msg) return;
+      if (!msg) {
+        logger.debug("[MaxBot] message_created: no msg, skipping");
+        return;
+      }
 
       const text = msg.body?.text || "";
       const sender = msg.sender;
       const userId = sender?.user_id;
       const chatId = msg.recipient?.chat_id;
 
-      if (!chatId) return;
+      if (!chatId) {
+        logger.debug("[MaxBot] message_created: no chatId, skipping");
+        return;
+      }
       setMaxChatId(chatId);
 
       if (botInstance && !maxApiAdapter) {
@@ -1206,9 +1216,15 @@ export function createMaxBotInstance(): Bot {
         keyboardManager.initialize(maxApiAdapter as any, chatId);
       }
 
-      if (!text) return;
+      if (!text) {
+        logger.debug("[MaxBot] message_created: no text, skipping");
+        return;
+      }
 
-      if (config.max.allowedUserId && Number(userId) !== config.max.allowedUserId) return;
+      if (config.max.allowedUserId && Number(userId) !== config.max.allowedUserId) {
+        logger.debug(`[MaxBot] message_created: userId ${userId} not allowed`);
+        return;
+      }
 
       logger.info(`[MaxBot] chat=${chatId} user=${userId} text="${text.slice(0, 80)}"`);
 
@@ -1319,7 +1335,10 @@ export function createMaxBotInstance(): Bot {
         case "agent": await handleAgentMenu(); break;
         case "model": await handleModelMenu(); break;
         case "variant": await handleVariantMenu(); break;
-        case "panel": await sendStatusPanel(); break;
+        case "panel":
+          logger.info("[MaxBot] /panel command received");
+          await sendStatusPanel();
+          break;
         case "opencode_start":
           if (processManager.isRunning()) { await sendText("⚠️ Already running."); break; }
           await sendText("🚀 Starting...");
