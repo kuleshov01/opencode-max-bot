@@ -1297,6 +1297,8 @@ export function createMaxBotInstance(): Bot {
       const command = parts[0]?.toLowerCase() || "";
       const args = parts.slice(1).join(" ");
 
+      logger.info(`[MaxBot] Parsed command="${command}" args="${args.slice(0, 40)}"`);
+
       switch (command) {
         case "start":
           await sendText(
